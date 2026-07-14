@@ -39,7 +39,9 @@
       <pre id="output" class="regex">Type a regex pattern</pre>
       <figcaption>
         <label>
-          <input type="checkbox" onchange="setFlagsFor('output', this.checked ? 'u' : '')">
+          <!-- TODO: write vue alternative for setFlagsFor -->
+          <!-- onchange="setFlagsFor('output', this.checked ? 'u' : '')" -->
+          <input type="checkbox">
           Flag <code>u</code> <small>(<code>unicode</code>)</small>
         </label>
       </figcaption>
@@ -95,7 +97,8 @@
 
     <h2>Usage</h2>
     <p>Here's how to highlight all your regexes like you can see running on this page:</p>
-    <pre><code class="language-javascript">import {colorizeAll, colorizePattern, loadStyles} from 'regex-colorizer';
+    <pre><code class="language-javascript">
+import {colorizeAll, colorizePattern, loadStyles} from 'regex-colorizer';
 
 // Don't run this line if you provide your own stylesheet
 loadStyles();
@@ -117,7 +120,8 @@ colorizeAll({
 // You can also just get the highlighting HTML for a specific pattern
 element.innerHTML = colorizePattern('(?&lt;=\\d)', {
   flags: 'u',
-});</code></pre>
+});
+</code></pre>
 
     <p>In your HTML:</p>
     <pre><code class="language-html">&lt;p>

@@ -77,17 +77,19 @@
       <p id="info-theme-regexbuddy" class="hidden">OG <a href="https://www.regexbuddy.com/">RegexBuddy</a>'s highlighting styles. RegexBuddy inspired RegexPal and many others. The RegexBuddy theme is based on older versions of the app which didn't <em>uniquely</em> distinguish the following: escaped literal tokens, backreferences, character class boundaries, and range-hyphens.</p>
     </div>
 
-
     <h2>More examples</h2>
     <h3>Regex with errors</h3>
     <p>Errors are highlighted in red, along with some edge cases that can cause cross-browser grief. Hover over errors for a description of the problem.</p>
-    <pre class="regex">Oh h\i+?? x*+ |? a{1,2}b{2,1} ||(?:a|b)* (?&lt;=(?&lt;name>x))* (?>n)
-((((?:((a))b.c)d|x(y){65536,}))))
-[^1-59-6\b-\cX.a-\w!---] \xFF \x \uFF\uFFFF\z\v\1\\\</pre>
+    <pre class="regex">
+      Oh h\i+?? x*+ |? a{1,2}b{2,1} ||(?:a|b)* (?&lt;=(?&lt;name>x))* (?>n)
+      ((((?:((a))b.c)d|x(y){65536,}))))
+      [^1-59-6\b-\cX.a-\w!---] \xFF \x \uFF\uFFFF\z\v\1\\\
+    </pre>
     <h3>Octals and backreferences</h3>
     <p>Regex syntax is complex, so Regex Colorizer's highlighting is contextually aware of things that happen forward and backward in the regex. Here's an example of contextually-aware highlighting of regex syntax:</p>
     <figure>
-      <pre id="octalsRegex" class="regex">\+ Escapes are backreferences if num &lt;= capturing groups
+      <pre id="octalsRegex" class="regex">
+\+ Escapes are backreferences if num &lt;= capturing groups
 \1 \8 \9 \10 \k&lt;1> \k&lt;name>
 \+ Octals: leading 0 extends length
 \11 \100 \1234 \01234 \00123 \0 \00 \00000 \377 \400
@@ -96,7 +98,8 @@
 \+ Leading 0 in character class doesn't extend length
 [ \1234 is the same but not \0123; no backrefs \1 ]
 \+ Capturing groups can appear after their backrefs
-(1)(2)(?&lt;name>3)(4)(5)(6)(7)(8)(9)(10)</pre>
+(1)(2)(?&lt;name>3)(4)(5)(6)(7)(8)(9)(10)
+      </pre>
       <figcaption>
         <label>
           <input type="checkbox" onchange="setFlagsFor('octalsRegex', this.checked ? 'u' : '')">
@@ -233,7 +236,7 @@ function renderOutput() {
 onMounted(() => {
   loadStyles()
   renderOutput()
-  colorizeAll({ selector: '.regex' })
+  colorizeAll()
 })
 
 watch([pattern, flags], renderOutput)
