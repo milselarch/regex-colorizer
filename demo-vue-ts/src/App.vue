@@ -4,17 +4,17 @@
 
     <p>
      <textarea
-       v-model="pattern"
+       v-model="inputPattern"
        spellcheck="false"
        placeholder="Type a regex pattern"
      />
     </p>
 
     <figure>
-      <pre id="output" class="regex" :data-flags="flags" v-html="outputHtml" />
+      <pre id="output" class="regex" :data-flags="flagsForInput" v-html="outputHtmlRef" />
       <figcaption>
         <label>
-          <input v-model="useUnicode" type="checkbox" />
+          <input v-model="useUnicodeForInput" type="checkbox" />
           Flag <code>u</code>
         </label>
       </figcaption>
@@ -36,48 +36,7 @@
     </div>
 
     <h2>More examples</h2>
-    <h3>Regex with errors</h3>
-    <p>Errors are highlighted in red, along with some edge cases that can cause cross-browser grief. Hover over errors for a description of the problem.</p>
-    <pre class="regex">Oh h\i+?? x*+ |? a{1,2}b{2,1} ||(?:a|b)* (?&lt;=(?&lt;name>x))* (?>n)
-((((?:((a))b.c)d|x(y){65536,}))))
-[^1-59-6\b-\cX.a-\w!---] \xFF \x \uFF\uFFFF\z\v\1\\\</pre>
-    <h3>Octals and backreferences</h3>
-    <p>Regex syntax is complex, so Regex Colorizer's highlighting is contextually aware of things that happen forward and backward in the regex. Here's an example of contextually-aware highlighting of regex syntax:</p>
-    <figure>
-      <pre id="octalsRegex" class="regex">\+ Escapes are backreferences if num &lt;= capturing groups
-\1 \8 \9 \10 \k&lt;1> \k&lt;name>
-\+ Octals: leading 0 extends length
-\11 \100 \1234 \01234 \00123 \0 \00 \00000 \377 \400
-\+ Non-octal digits
-\18 \80 \90
-\+ Leading 0 in character class doesn't extend length
-[ \1234 is the same but not \0123; no backrefs \1 ]
-\+ Capturing groups can appear after their backrefs
-(1)(2)(?&lt;name>3)(4)(5)(6)(7)(8)(9)(10)</pre>
-      <figcaption>
-        <label>
-          <input type="checkbox" onchange="setFlagsFor('octalsRegex', this.checked ? 'u' : '')">
-          Flag <code>u</code> <small>(<code>unicode</code>)</small>
-        </label>
-      </figcaption>
-    </figure>
 
-    <h2>Themes</h2>
-    <p>Several themes are available as stylesheets. Select an option to change the highlighting styles for all regexes on this page.</p>
-    <p>
-      <button id="default-btn" onclick="setTheme('default')" disabled>Default</button>
-      <button id="nobg-btn" onclick="setTheme('nobg')">No BG</button>
-      <button id="regexpal-btn" onclick="setTheme('regexpal')">RegexPal</button>
-      <button id="regexbuddy-btn" onclick="setTheme('regexbuddy')">RegexBuddy</button>
-    </p>
-    <div class="info no-margin-collapse">
-      <p id="info-theme-default">You don't need to add a stylesheet to your page to use the default theme. Just run <code>loadStyles()</code>.</p>
-      <p id="info-theme-nobg" class="hidden">The No BG theme avoids background colors as part of highlighting.</p>
-      <p id="info-theme-regexpal" class="hidden">In 2007, <a href="https://stevenlevithan.com/regexpal/">RegexPal</a> was the first web-based regex tester with regex syntax highlighting. Regex Colorizer started out by extracting RegexPal's highlighting code into a standalone library. This theme uses all black text, because RegexPal's implementation used highlighted text underneath a <code>textarea</code> with a transparent background. The RegexPal theme doesn't <em>uniquely</em> distinguish the following: escaped literal tokens, backreferences, and character class boundaries.</p>
-      <p id="info-theme-regexbuddy" class="hidden">OG <a href="https://www.regexbuddy.com/">RegexBuddy</a>'s highlighting styles. RegexBuddy inspired RegexPal and many others. The RegexBuddy theme is based on older versions of the app which didn't <em>uniquely</em> distinguish the following: escaped literal tokens, backreferences, character class boundaries, and range-hyphens.</p>
-    </div>
-
-    <h2>More examples</h2>
     <h3>Regex with errors</h3>
     <p>Errors are highlighted in red, along with some edge cases that can cause cross-browser grief. Hover over errors for a description of the problem.</p>
     <pre class="regex">
@@ -88,7 +47,7 @@
     <h3>Octals and backreferences</h3>
     <p>Regex syntax is complex, so Regex Colorizer's highlighting is contextually aware of things that happen forward and backward in the regex. Here's an example of contextually-aware highlighting of regex syntax:</p>
     <figure>
-      <pre id="octalsRegex" class="regex">
+      <pre id="octalRegex" class="regex" ref="OctalRegexContentRef">
 \+ Escapes are backreferences if num &lt;= capturing groups
 \1 \8 \9 \10 \k&lt;1> \k&lt;name>
 \+ Octals: leading 0 extends length
@@ -102,7 +61,7 @@
       </pre>
       <figcaption>
         <label>
-          <input type="checkbox" onchange="setFlagsFor('octalsRegex', this.checked ? 'u' : '')">
+          <input type="checkbox" v-model="useUnicodeForOctalRegex">
           Flag <code>u</code> <small>(<code>unicode</code>)</small>
         </label>
       </figcaption>
@@ -221,25 +180,63 @@ element.innerHTML = colorizePattern('(?&lt;=\\d)', {
 import { computed, onMounted, ref, watch } from 'vue'
 import { colorizeAll, colorizePattern, loadStyles } from 'regex-colorizer-ts'
 
+const OctalRegexContent = `
+\\+ Escapes are backreferences if num &lt;= capturing groups
+\\1 \\8 \\9 \\10 \\k&lt;1> \\k&lt;name>
+\\+ Octals: leading 0 extends length
+\\11 \\100 \\1234 \\01234 \\00123 \\0 \\00 \\00000 \\377 \\400
+\\+ Non-octal digits
+\\18 \\80 \\90
+\\+ Leading 0 in character class doesn't extend length
+[ \\1234 is the same but not \\0123; no backrefs \\1 ]
+\\+ Capturing groups can appear after their backrefs
+(1)(2)(?&lt;name>3)(4)(5)(6)(7)(8)(9)(10)
+`
+
 const placeholder = 'Type a regex pattern'
-const pattern = ref('')
-const useUnicode = ref(false)
-const flags = computed(() => (useUnicode.value ? 'u' : ''))
-const outputHtml = ref('')
+const inputPattern = ref('')
+const useUnicodeForInput = ref(false)
+const flagsForInput = computed(() => (useUnicodeForInput.value ? 'u' : ''))
+const outputHtmlRef = ref('')
+
+const useUnicodeForOctalRegex = ref(false)
+const OctalRegexFlags = computed(() => (useUnicodeForOctalRegex.value ? 'u' : ''))
+const OctalRegexContentRef = ref('')
 
 function renderOutput() {
-  outputHtml.value = colorizePattern(pattern.value || placeholder, {
-    flags: flags.value,
+  outputHtmlRef.value = colorizePattern(inputPattern.value || placeholder, {
+    flags: flagsForInput.value,
+  })
+}
+
+function setFlagsFor({
+  id, flags
+}: {id: string, flags: string}) {
+  document.getElementById(id)!.dataset.flags = flags;
+  colorizeAll({
+    selector: `#${id}`,
+    // Alternatively, if not using the `data-flags` attribute:
+    // flags,
+  });
+}
+
+function renderOctalRegex() {
+  setFlagsFor({
+    id: 'octalRegex',
+    flags: OctalRegexFlags.value,
   })
 }
 
 onMounted(() => {
   loadStyles()
   renderOutput()
+  renderOctalRegex()
   colorizeAll()
 })
 
-watch([pattern, flags], renderOutput)
+watch([inputPattern, flagsForInput], renderOutput)
+watch([OctalRegexFlags], renderOctalRegex)
+
 </script>
 
 <style scoped lang="scss">
@@ -269,5 +266,9 @@ watch([pattern, flags], renderOutput)
 
 * {
   font-family: "Open Sans", sans-serif;
+}
+
+code {
+  font-family: "Ubuntu Mono", monospace;
 }
 </style>
