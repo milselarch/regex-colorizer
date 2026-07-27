@@ -57,6 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   colorizeAll();
 
+  const inputElem = document.getElementById('input') as HTMLTextAreaElement;
   const outputElem = document.getElementById('output')!
 
   for (const theme of allThemes) {
@@ -76,17 +77,32 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  function autoGrow(el) {
+  function autoGrow(el: HTMLTextAreaElement) {
     el.style.height = '0';
     el.style.height = (el.scrollHeight + 5) + 'px';
   }
 
+  /*
+  function autoGrow(el) {
+    el.style.height = '0';
+    el.style.height = (el.scrollHeight + 5) + 'px';
+  }
 
   function setFlagsFor(id, flags) {
     document.getElementById(id).dataset.flags = flags;
     RegexColorizer.colorizeAll({
       selector: `#${id}`,
       // Alternatively, if not using the `data-flags` attribute:
-      // flags,  });
-    }
+      // flags,
+    });
+  }
+  */
+  const renderFromInput = (el: HTMLTextAreaElement) => {
+    console.log("Rendering from input:", el.value);
+    showOutput(el.value || el.placeholder);
+    autoGrow(el);
+  };
+  inputElem.addEventListener('input', (e) => {
+    renderFromInput(e.currentTarget as HTMLTextAreaElement);
+  });
 });
