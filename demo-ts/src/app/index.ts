@@ -1,5 +1,5 @@
+// import '../styles/global.scss';
 import '../styles/global.scss';
-import '../styles/global.css';
 
 import {colorizeAll, colorizePattern, loadStyles} from 'regex-colorizer-ts';
 
@@ -51,6 +51,7 @@ function setTheme(targetTheme: Theme) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  console.log("DOM loaded");
   for (const theme of allThemes) {
     getElementsForTheme(theme);
   }
@@ -72,6 +73,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function showOutput(pattern: string) {
     outputElem.innerHTML = pattern;
     // Alternatively, could use `colorizePattern` and assign to `innerHTML`
+    const colorized = colorizePattern(pattern);
+    console.log("Colorized output:", colorized);
     colorizeAll({
       selector: '#output',
     });
@@ -102,6 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
     showOutput(el.value || el.placeholder);
     autoGrow(el);
   };
+  console.log("INPUT_ELEM", inputElem)
   inputElem.addEventListener('input', (e) => {
     renderFromInput(e.currentTarget as HTMLTextAreaElement);
   });
