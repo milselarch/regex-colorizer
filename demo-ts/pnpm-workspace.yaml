@@ -3,4 +3,4 @@ onlyBuiltDependencies:
   - core-js
   - esbuild
 overrides:
-  regex-colorizer-ts: link:../../../.local/share/pnpm/global/5/node_modules/regex-colorizer-ts
+  regex-colorizer-ts: link:..

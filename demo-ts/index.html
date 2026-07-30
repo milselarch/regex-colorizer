@@ -49,9 +49,7 @@
       <pre id="output" class="regex">Type a regex pattern</pre>
       <figcaption>
         <label>
-          <!-- TODO: write vue alternative for setFlagsFor -->
-          <!-- onchange="setFlagsFor('output', this.checked ? 'u' : '')" -->
-          <input type="checkbox">
+          <input type="checkbox" id="flag-u-checkbox">
           Flag <code>u</code> <small>(<code>unicode</code>)</small>
         </label>
       </figcaption>
@@ -81,7 +79,7 @@
     <h3>Octals and backreferences</h3>
     <p>Regex syntax is complex, so Regex Colorizer's highlighting is contextually aware of things that happen forward and backward in the regex. Here's an example of contextually-aware highlighting of regex syntax:</p>
     <figure>
-        <pre id="octalsRegex" class="regex">\+ Escapes are backreferences if num &lt;= capturing groups
+      <pre id="octals-regex" class="regex">\+ Escapes are backreferences if num &lt;= capturing groups
   \1 \8 \9 \10 \k&lt;1> \k&lt;name>
   \+ Octals: leading 0 extends length
   \11 \100 \1234 \01234 \00123 \0 \00 \00000 \377 \400
@@ -93,7 +91,7 @@
   (1)(2)(?&lt;name>3)(4)(5)(6)(7)(8)(9)(10)</pre>
       <figcaption>
         <label>
-          <input type="checkbox" onchange="setFlagsFor('octalsRegex', this.checked ? 'u' : '')">
+          <input type="checkbox">
           Flag <code>u</code> <small>(<code>unicode</code>)</small>
         </label>
       </figcaption>

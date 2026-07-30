@@ -5,15 +5,15 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  regex-colorizer-ts: link:../../../.local/share/pnpm/global/5/node_modules/regex-colorizer-ts
+  regex-colorizer-ts: link:..
 
 importers:
 
   .:
     dependencies:
       regex-colorizer-ts:
-        specifier: link:../../../.local/share/pnpm/global/5/node_modules/regex-colorizer-ts
-        version: link:../../../.local/share/pnpm/global/5/node_modules/regex-colorizer-ts
+        specifier: link:..
+        version: link:..
     devDependencies:
       '@commitlint/cli':
         specifier: 20.4.3
