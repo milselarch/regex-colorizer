@@ -16,6 +16,8 @@ jobs:
         with:
           node-version-file: '.nvmrc'
           registry-url: 'https://registry.npmjs.org'
-      - run: npm ci
+          cache: 'pnpm'
+          cache-dependency-path: 'pnpm-lock.yaml'
+      - run: pnpm i --force --frozen-lockfile
       # - name: Publish to npm
       #   run: … npm publish …

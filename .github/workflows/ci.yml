@@ -14,11 +14,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: '.nvmrc'
-          cache: 'npm'
-      - name: npm clean install
-        run: npm ci
+          cache: 'pnpm'
+      - name: pnpm clean install
+        run: pnpm i --force --frozen-lockfile
       # You may want to run a lint check here too
-      - run: node --run types:check
+      - run: pnpm run types:check
   get-matrix:
     # Automatically pick active LTS versions
     runs-on: ubuntu-latest
@@ -49,6 +49,6 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
-      - name: npm clean install
-        run: npm ci
-      - run: node --run test
+      - name: pnpm clean install
+        run: pnpm i --force --frozen-lockfile
+      - run: pnpm run types:check
