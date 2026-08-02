@@ -1,7 +1,5 @@
-import { defineConfig } from 'vite';
-
 import _config from './_config.js';
-import legacy from '@vitejs/plugin-legacy';
+import { defineConfig } from 'vite'
 
 const HOST = _config.server.host;
 const PORT = _config.server.port;
@@ -11,5 +9,7 @@ export default defineConfig({
     host: HOST,
     port: PORT,
   },
-  plugins: [legacy()],
+  build: {
+    target: 'es2020',
+  },
 });
