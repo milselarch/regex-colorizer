@@ -11,6 +11,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          package_json_file: package.json
+          cache: false
       - uses: actions/setup-node@v4
         with:
           node-version-file: '.nvmrc'
@@ -49,6 +54,11 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          package_json_file: package.json
+          cache: false
       - name: pnpm clean install
         run: pnpm i --force --frozen-lockfile
       - run: pnpm run types:check
